@@ -109,18 +109,17 @@ export const projectFilters: { key: 'all' | 'wordpress' | 'app'; label: string }
 
 export const projects: ProjectItem[] = [
   {
-    id: 'rayans-creative',
-    title: 'Rayans Creative',
-    domain: 'rayanscreative.com',
+    id: 'ziano',
+    title: 'Ziano',
+    domain: 'ziano.in',
     category: 'wordpress',
     description:
-      'Official digital marketing agency website featuring service breakdowns, campaign portfolios, client reviews, pricing packages, and WhatsApp lead flows.',
-    tags: ['WordPress', 'HTML5/CSS3', 'Basic & Local SEO'],
-    url: 'https://www.rayanscreative.com/',
+      'Conversion-focused business website for a sales execution partner structured around sales assessment booking and direct WhatsApp lead capture.',
+    tags: ['WordPress', 'Lead Flow', 'SEO Setup'],
+    url: 'https://ziano.in/',
     ctaLabel: 'Visit Live Site',
-    previewUrl: withBasePath('/previews/rayanscreative.jpg'),
-    fallbackPreviewUrl:
-      'https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.rayanscreative.com%2F?w=800&h=500',
+    previewUrl: withBasePath('/previews/ziano.jpg'),
+    fallbackPreviewUrl: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fziano.in%2F?w=800&h=500',
   },
   {
     id: 'mec-kerala',
@@ -150,17 +149,18 @@ export const projects: ProjectItem[] = [
       'https://s0.wp.com/mshots/v1/https%3A%2F%2Fhomestyleroofings.com%2F?w=800&h=500',
   },
   {
-    id: 'ziano',
-    title: 'Ziano',
-    domain: 'ziano.in',
+    id: 'rayans-creative',
+    title: 'Rayans Creative',
+    domain: 'rayanscreative.com',
     category: 'wordpress',
     description:
-      'Conversion-focused business website for a sales execution partner structured around sales assessment booking and direct WhatsApp lead capture.',
-    tags: ['WordPress', 'Lead Flow', 'SEO Setup'],
-    url: 'https://ziano.in/',
+      'Official digital marketing agency website featuring service breakdowns, campaign portfolios, client reviews, pricing packages, and WhatsApp lead flows.',
+    tags: ['WordPress', 'HTML5/CSS3', 'Basic & Local SEO'],
+    url: 'https://www.rayanscreative.com/',
     ctaLabel: 'Visit Live Site',
-    previewUrl: withBasePath('/previews/ziano.jpg'),
-    fallbackPreviewUrl: 'https://s0.wp.com/mshots/v1/https%3A%2F%2Fziano.in%2F?w=800&h=500',
+    previewUrl: withBasePath('/previews/rayanscreative.jpg'),
+    fallbackPreviewUrl:
+      'https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.rayanscreative.com%2F?w=800&h=500',
   },
   {
     id: 'flymond-group',
