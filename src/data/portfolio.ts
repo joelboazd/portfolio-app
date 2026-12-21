@@ -198,7 +198,7 @@ export const experience: ExperienceItem[] = [
     company: 'Rayans Creative',
     location: 'Kannur, Kerala',
     summary:
-      'Building, customizing, and maintaining responsive client websites on WordPress with conversion-focused inquiry/WhatsApp flows and basic on-page SEO setup.',
+      'Building, customizing, and maintaining responsive client websites on WordPress with conversion-focused inquiry / WhatsApp flows and basic on-page SEO setup.',
     resumeLine: 'Rayans Creative (Aug 2025 – Present)',
   },
   {

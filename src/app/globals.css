@@ -175,6 +175,39 @@
   }
 }
 
+/* Narrow mobile fix (375px & 320px only — leaves 425px unchanged):
+   Eliminate giant word gaps inside text-align: justify paragraphs */
+@media (max-width: 390px) {
+  .text-justify {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    overflow-wrap: break-word;
+    letter-spacing: -0.01em;
+    word-spacing: -0.02em;
+    font-size: 0.8125rem;
+    line-height: 1.62;
+  }
+  .hero-description.text-justify {
+    font-size: 0.85rem;
+  }
+  .glass-card:not([data-project-card]) {
+    padding-left: 0.875rem;
+    padding-right: 0.875rem;
+  }
+  [data-project-card] > div:last-child {
+    padding-left: 0.875rem;
+    padding-right: 0.875rem;
+  }
+  .cta-card-pad {
+    padding: 1.65rem 0.9rem;
+  }
+  [data-timeline-item] {
+    padding-left: 1rem;
+  }
+}
+
 /* Mobile landscape: 768px to 880px (768px, 880px) */
 @media (min-width: 768px) and (max-width: 880.98px) {
   .site-container {
