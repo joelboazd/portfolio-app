@@ -1,6 +1,5 @@
 'use client';
 
-import { MotionConfig } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { navLinks, profile } from '@/data/portfolio';
 import { About } from './About';
@@ -75,7 +74,7 @@ export function PortfolioApp() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <Navbar activeSection={activeSection} onOpenResume={() => setResumeOpen(true)} />
       <Hero
         onOpenResume={() => setResumeOpen(true)}
@@ -96,6 +95,6 @@ export function PortfolioApp() {
         onClose={() => setToastVisible(false)}
       />
       <BackToTop />
-    </MotionConfig>
+    </>
   );
 }

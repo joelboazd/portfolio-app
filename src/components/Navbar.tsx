@@ -1,8 +1,9 @@
 'use client';
 
 import { Menu, MessageCircle, X } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { navLinks, profile, WHATSAPP_HIRING_URL } from '@/data/portfolio';
+import { gsap, useGSAP } from '@/lib/gsap';
 
 interface NavbarProps {
   activeSection: string;
@@ -11,8 +12,34 @@ interface NavbarProps {
 
 export function Navbar({ activeSection, onOpenResume }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const progressRef = useRef<HTMLDivElement>(null);
 
   const closeMenu = () => setMenuOpen(false);
+
+  useGSAP(() => {
+    const bar = progressRef.current;
+    if (!bar) return;
+
+    const mm = gsap.matchMedia();
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(
+        bar,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: document.documentElement,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.15,
+          },
+        }
+      );
+    });
+
+    return () => mm.revert();
+  });
 
   return (
     <nav
@@ -73,6 +100,13 @@ export function Navbar({ activeSection, onOpenResume }: NavbarProps) {
           </a>
         </div>
       </div>
+
+      {/* GSAP Scroll Progress Bar */}
+      <div
+        ref={progressRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-accent"
+      />
 
       {menuOpen && (
         <div

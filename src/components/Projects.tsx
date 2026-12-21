@@ -1,9 +1,9 @@
 'use client';
 
-import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Smartphone } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { projectFilters, projects, type ProjectItem } from '@/data/portfolio';
+import { gsap, useGSAP } from '@/lib/gsap';
 import { buildSvgPreview } from '@/lib/svgFallbacks';
 import { Reveal } from './Reveal';
 
@@ -25,12 +25,8 @@ function ProjectCard({ project }: { project: ProjectItem }) {
   };
 
   return (
-    <motion.article
-      layout
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+    <article
+      data-project-card
       className="glass-card group flex h-full flex-col overflow-hidden rounded-2xl"
     >
       <div className="flex items-center justify-between border-b border-border-brand bg-bg-primary px-4 py-3.5">
@@ -91,17 +87,42 @@ function ProjectCard({ project }: { project: ProjectItem }) {
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
-    </motion.article>
+    </article>
   );
 }
 
 export function Projects() {
   const [activeFilter, setActiveFilter] = useState<'all' | 'wordpress' | 'app'>('all');
+  const gridRef = useRef<HTMLDivElement>(null);
 
   const filteredProjects =
     activeFilter === 'all'
       ? projects
       : projects.filter((project) => project.category === activeFilter);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.fromTo(
+          '[data-project-card]',
+          { opacity: 0, y: 18, scale: 0.98 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            duration: 0.42,
+            stagger: 0.06,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          }
+        );
+      });
+
+      return () => mm.revert();
+    },
+    { dependencies: [activeFilter], scope: gridRef }
+  );
 
   return (
     <section id="projects" className="no-print section-spacing">
@@ -147,13 +168,11 @@ export function Projects() {
             Showing {filteredProjects.length} of {projects.length} projects
           </p>
 
-          <motion.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            <AnimatePresence mode="popLayout">
-              {filteredProjects.map((project) => (
-                <ProjectCard key={project.id} project={project} />
-              ))}
-            </AnimatePresence>
-          </motion.div>
+          <div ref={gridRef} className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filteredProjects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
         </Reveal>
       </div>
     </section>

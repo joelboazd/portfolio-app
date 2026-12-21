@@ -1,5 +1,9 @@
+'use client';
+
 import { Award, BadgeCheck, Database, Globe, Search } from 'lucide-react';
+import { useRef } from 'react';
 import { certifications, education, experience, skillGroups } from '@/data/portfolio';
+import { gsap, useGSAP } from '@/lib/gsap';
 import { Reveal } from './Reveal';
 
 const skillIcons = {
@@ -9,8 +13,48 @@ const skillIcons = {
 };
 
 export function ExperienceAndSkills() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.from('[data-timeline-item]', {
+          x: -20,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '[data-timeline-wrap]',
+            start: 'top 84%',
+            once: true,
+          },
+        });
+
+        gsap.from('[data-side-card]', {
+          y: 22,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: '#skills',
+            start: 'top 84%',
+            once: true,
+          },
+        });
+      });
+
+      return () => mm.revert();
+    },
+    { scope: sectionRef }
+  );
+
   return (
-    <section id="experience" className="no-print section-spacing">
+    <section ref={sectionRef} id="experience" className="no-print section-spacing">
       <div className="site-container">
         <Reveal>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
@@ -23,10 +67,11 @@ export function ExperienceAndSkills() {
                 Work Experience
               </h2>
 
-              <div className="glass-card rounded-2xl p-6 sm:p-10">
+              <div data-timeline-wrap className="glass-card rounded-2xl p-6 sm:p-10">
                 {experience.map((item, idx) => (
                   <div
                     key={`${item.company}-${item.period}`}
+                    data-timeline-item
                     className={`relative border-l-2 border-border-brand pl-7 ${
                       idx === experience.length - 1 ? 'pb-0' : 'pb-8'
                     }`}
@@ -61,7 +106,7 @@ export function ExperienceAndSkills() {
                 Technical Skills
               </h2>
 
-              <div className="glass-card mb-6 rounded-2xl p-6">
+              <div data-side-card className="glass-card mb-6 rounded-2xl p-6">
                 {skillGroups.map((group, idx) => {
                   const Icon = skillIcons[group.id];
                   return (
@@ -85,7 +130,7 @@ export function ExperienceAndSkills() {
                 })}
               </div>
 
-              <div className="glass-card mb-6 rounded-2xl p-6">
+              <div data-side-card className="glass-card mb-6 rounded-2xl p-6">
                 <h3 className="mb-4 flex items-center gap-2 text-sm font-bold text-text-primary">
                   <Award className="h-4 w-4 text-accent" aria-hidden="true" />
                   Education
@@ -102,7 +147,7 @@ export function ExperienceAndSkills() {
                 </div>
               </div>
 
-              <div className="glass-card rounded-2xl p-6">
+              <div data-side-card className="glass-card rounded-2xl p-6">
                 <h3 className="mb-4 flex items-center gap-2 text-sm font-bold text-text-primary">
                   <BadgeCheck className="h-4 w-4 text-accent" aria-hidden="true" />
                   Certifications &amp; Workshops

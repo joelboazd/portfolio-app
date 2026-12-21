@@ -8,8 +8,9 @@ import {
   Mail,
   MessageCircle,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { profile, stats, WHATSAPP_DIRECT_URL } from '@/data/portfolio';
+import { gsap, useGSAP } from '@/lib/gsap';
 import { buildSvgAvatar } from '@/lib/svgFallbacks';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
 
@@ -21,6 +22,7 @@ interface HeroProps {
 
 export function Hero({ onOpenResume, onCopyEmail, emailCopied }: HeroProps) {
   const [avatarStep, setAvatarStep] = useState<'primary' | 'fallback' | 'svg'>('primary');
+  const heroRef = useRef<HTMLElement>(null);
 
   const avatarSrc =
     avatarStep === 'primary'
@@ -33,15 +35,48 @@ export function Hero({ onOpenResume, onCopyEmail, emailCopied }: HeroProps) {
     setAvatarStep((prev) => (prev === 'primary' ? 'fallback' : 'svg'));
   };
 
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const tl = gsap.timeline({
+          defaults: { ease: 'power3.out', clearProps: 'transform,opacity' },
+        });
+
+        tl.from('[data-hero="badge"]', { y: 16, opacity: 0, duration: 0.45 })
+          .from('[data-hero="title"]', { y: 26, opacity: 0, duration: 0.6 }, '-=0.25')
+          .from('[data-hero="desc"]', { y: 20, opacity: 0, duration: 0.5 }, '-=0.32')
+          .from('[data-hero="cta"] > *', { y: 16, opacity: 0, duration: 0.42, stagger: 0.06 }, '-=0.28')
+          .from('[data-hero="stat"]', { y: 18, opacity: 0, duration: 0.45, stagger: 0.07 }, '-=0.22')
+          .from('[data-hero="profile"]', { y: 24, scale: 0.96, opacity: 0, duration: 0.65 }, '-=0.75');
+
+        gsap.to('[data-hero="ring"]', {
+          y: -8,
+          duration: 3.2,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+        });
+      });
+
+      return () => mm.revert();
+    },
+    { scope: heroRef }
+  );
+
   return (
     <header
+      ref={heroRef}
       id="home"
       className="no-print hero-backdrop hero-spacing relative z-1 overflow-hidden"
     >
       <div className="site-container">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/12 px-4 py-1.5 text-sm font-medium text-emerald-300">
+            <div
+              data-hero="badge"
+              className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/12 px-4 py-1.5 text-sm font-medium text-emerald-300"
+            >
               <span
                 className="dot-pulse h-2 w-2 rounded-full bg-emerald-500"
                 aria-hidden="true"
@@ -49,7 +84,7 @@ export function Hero({ onOpenResume, onCopyEmail, emailCopied }: HeroProps) {
               {profile.availability}
             </div>
 
-            <h1 className="hero-heading mb-4 text-text-primary">
+            <h1 data-hero="title" className="hero-heading mb-4 text-text-primary">
               Hi, I’m{' '}
               <span className="text-accent">
                 {profile.name}
@@ -58,11 +93,14 @@ export function Hero({ onOpenResume, onCopyEmail, emailCopied }: HeroProps) {
               {profile.role}
             </h1>
 
-            <p className="hero-description mb-6 max-w-160 text-left text-text-secondary sm:text-justify">
+            <p
+              data-hero="desc"
+              className="hero-description mb-6 max-w-160 text-left text-text-secondary sm:text-justify"
+            >
               {profile.heroSummary}
             </p>
 
-            <div className="mb-6 flex flex-wrap gap-3">
+            <div data-hero="cta" className="mb-6 flex flex-wrap gap-3">
               <a
                 href="#projects"
                 className="btn-accent inline-flex items-center gap-2 rounded-[10px] px-5 py-3 text-sm font-semibold sm:text-[0.95rem]"
@@ -100,7 +138,11 @@ export function Hero({ onOpenResume, onCopyEmail, emailCopied }: HeroProps) {
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {stats.map((stat) => (
-                <div key={stat.label} className="glass-card rounded-2xl px-4 py-4 text-center">
+                <div
+                  key={stat.label}
+                  data-hero="stat"
+                  className="glass-card rounded-2xl px-4 py-4 text-center"
+                >
                   <div className="font-heading text-[1.65rem] font-bold leading-tight text-accent">
                     {stat.value}
                   </div>
@@ -111,8 +153,11 @@ export function Hero({ onOpenResume, onCopyEmail, emailCopied }: HeroProps) {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="glass-card rounded-2xl px-6 py-8 text-center">
-              <div className="profile-avatar-ring relative mx-auto mb-5 rounded-full bg-linear-to-br from-accent to-accent-hover p-1 shadow-[0_0_36px_rgba(57,188,251,0.28)]">
+            <div data-hero="profile" className="glass-card rounded-2xl px-6 py-8 text-center">
+              <div
+                data-hero="ring"
+                className="profile-avatar-ring relative mx-auto mb-5 rounded-full bg-linear-to-br from-accent to-accent-hover p-1 shadow-[0_0_36px_rgba(57,188,251,0.28)]"
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={avatarSrc}
