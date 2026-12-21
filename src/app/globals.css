@@ -9,7 +9,7 @@
   --color-accent-hover: #1FA8EA;
   --color-border-brand: #2A3444;
   --color-success: #22c55e;
-  --font-sans: var(--font-manrope), "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: var(--font-space-grotesk), "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-heading: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
   --font-eyebrow: var(--font-fraunces), "Fraunces", Georgia, serif;
 }
@@ -35,7 +35,7 @@
   }
 
   body {
-    font-family: var(--font-manrope), "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-space-grotesk), "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--bg-primary);
     background-image: radial-gradient(
       circle at 18% 12%,
@@ -78,7 +78,7 @@
 }
 
 .hero-description {
-  font-family: var(--font-manrope), "Manrope", sans-serif;
+  font-family: var(--font-space-grotesk), "Space Grotesk", sans-serif;
   font-weight: 400;
   font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
   line-height: 1.7;

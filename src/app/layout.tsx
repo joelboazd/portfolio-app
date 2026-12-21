@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, Fraunces, Manrope } from 'next/font/google';
+import { Bricolage_Grotesque, Fraunces, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 
 const bricolageGrotesque = Bricolage_Grotesque({
@@ -9,10 +9,10 @@ const bricolageGrotesque = Bricolage_Grotesque({
   display: 'swap',
 });
 
-const manrope = Manrope({
+const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-manrope',
+  variable: '--font-space-grotesk',
   display: 'swap',
 });
 
@@ -48,7 +48,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolageGrotesque.variable} ${manrope.variable} ${fraunces.variable}`}
+      className={`${bricolageGrotesque.variable} ${spaceGrotesk.variable} ${fraunces.variable}`}
     >
       <body className="antialiased selection:bg-accent/30 selection:text-text-primary">
         <a
