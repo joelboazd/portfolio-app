@@ -95,7 +95,7 @@ export function Hero({ onOpenResume, onCopyEmail, emailCopied }: HeroProps) {
 
             <p
               data-hero="desc"
-              className="hero-description mb-6 max-w-160 text-left text-text-secondary sm:text-justify"
+              className="hero-description mb-6 max-w-160 text-justify text-text-secondary"
             >
               {profile.heroSummary}
             </p>

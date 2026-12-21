@@ -16,13 +16,13 @@ export function About() {
                 <h2 className="mt-1 mb-4 text-[clamp(1.7rem,3vw,2.3rem)] font-semibold leading-tight tracking-[-0.02em] text-text-primary">
                   Practical Web Builds Focused on Speed, Structure &amp; Conversions
                 </h2>
-                <p className="mb-4 text-left text-text-secondary sm:text-justify">
+                <p className="mb-4 text-justify text-text-secondary">
                   Based in Kannur, Kerala, I currently work as a Website &amp; WordPress Developer
                   at <strong className="font-semibold text-text-primary">Rayans Creative</strong>,
                   handling end-to-end website creation, responsive customization, basic on-page SEO
                   setup, and ongoing maintenance.
                 </p>
-                <p className="mb-0 text-left text-text-secondary sm:text-justify">
+                <p className="mb-0 text-justify text-text-secondary">
                   Previously, I worked as a Website Developer at{' '}
                   <strong className="font-semibold text-text-primary">
                     Flymond International Group

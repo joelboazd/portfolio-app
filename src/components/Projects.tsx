@@ -64,7 +64,7 @@ function ProjectCard({ project }: { project: ProjectItem }) {
 
       <div className="flex flex-1 flex-col p-6">
         <h3 className="mb-2 text-lg font-bold text-text-primary">{project.title}</h3>
-        <p className="mb-4 flex-1 text-left text-sm text-text-secondary sm:text-justify">
+        <p className="mb-4 flex-1 text-justify text-sm text-text-secondary">
           {project.description}
         </p>
         <div className="mb-4 flex flex-wrap gap-1.5">

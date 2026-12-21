@@ -128,7 +128,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
             <h4 className="print-heading mb-1.5 text-sm font-bold tracking-wide text-accent uppercase">
               Summary
             </h4>
-            <p className="print-muted text-left text-sm text-text-secondary sm:text-justify">
+            <p className="print-muted text-justify text-sm text-text-secondary">
               {profile.resumeSummary}
             </p>
           </section>

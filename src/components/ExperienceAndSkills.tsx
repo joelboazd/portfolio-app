@@ -89,7 +89,7 @@ export function ExperienceAndSkills() {
                     <div className="mb-2 text-sm font-semibold text-accent">
                       {item.company} • {item.location}
                     </div>
-                    <p className="mb-0 text-left text-sm text-text-secondary sm:text-justify">
+                    <p className="mb-0 text-justify text-sm text-text-secondary">
                       {item.summary}
                     </p>
                   </div>
@@ -139,7 +139,7 @@ export function ExperienceAndSkills() {
                   {education.map((edu) => (
                     <div key={edu.degree}>
                       <div className="font-semibold text-text-primary">{edu.degree}</div>
-                      <div className="text-sm text-text-secondary">
+                      <div className="text-justify text-sm text-text-secondary">
                         {edu.institution} ({edu.period})
                       </div>
                     </div>
@@ -156,7 +156,7 @@ export function ExperienceAndSkills() {
                   {certifications.map((cert) => (
                     <div key={cert.title}>
                       <div className="font-semibold text-text-primary">{cert.title}</div>
-                      <div className="text-sm text-text-secondary">
+                      <div className="text-justify text-sm text-text-secondary">
                         {cert.issuer} • {cert.date}
                       </div>
                     </div>

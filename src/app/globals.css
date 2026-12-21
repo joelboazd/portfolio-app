@@ -101,18 +101,14 @@
 }
 
 /* =====================================================================
-   Responsive Breakpoint System
-   Handwritten / Elementor Pro Breakpoints:
-     - Widescreen:        >= 2400px
-     - Desktop:           1367px – 2399px
-     - Laptop:            <= 1366px
-     - Tablet Landscape:  <= 1200px
-     - Tablet Portrait:   <= 1024px
-     - Mobile Landscape:  <= 880px
-     - Mobile Portrait:   <= 767px
-   Astra Theme Breakpoints:
-     - Astra Tablet:      <= 921px
-     - Astra Mobile:      <= 544px
+   Non-Overlapping Responsive Breakpoints (2560px down to 320px)
+     - Mobile portrait:   max-width: 767px
+     - Mobile landscape:  768px to 880px
+     - Tablet portrait:   881px to 1024px
+     - Tablet landscape:  1025px to 1200px
+     - Laptop:            1201px to 1366px
+     - Desktop baseline:  1367px to 2399px
+     - Wide screen:       min-width: 2400px
    ===================================================================== */
 
 .site-container {
@@ -143,52 +139,98 @@
   padding: 3rem 2rem;
 }
 
-/* 1. Widescreen (>= 2400px) */
-@media (min-width: 2400px) {
+/* Mobile portrait: up to 767px (767px, 425px, 375px, 320px) — .98px avoids fractional-DPR gap */
+@media (max-width: 767.98px) {
+  body {
+    font-size: 15px;
+  }
   .site-container {
-    max-width: 1680px;
-    padding-left: 3rem;
-    padding-right: 3rem;
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
   }
   .hero-spacing {
-    padding-top: 10rem;
-    padding-bottom: 6.5rem;
+    padding-top: 5.25rem;
+    padding-bottom: 2.75rem;
   }
   .section-spacing {
-    padding-top: 6rem;
-    padding-bottom: 6rem;
+    padding-top: 2.75rem;
+    padding-bottom: 2.75rem;
   }
   .profile-avatar-ring {
-    width: 250px;
-    height: 250px;
+    width: 148px;
+    height: 148px;
+  }
+  .cta-card-pad {
+    padding: 1.85rem 1.1rem;
+  }
+  .hero-heading {
+    font-size: clamp(2rem, 9.5vw, 2.5rem);
+    line-height: 1.12;
+  }
+  .hero-description {
+    font-size: 0.9375rem;
   }
   .hero-backdrop::before {
-    opacity: 0.18;
+    opacity: 0.09;
   }
 }
 
-/* 2. Desktop (1367px – 2399px): uses base rules above */
-
-/* 3. Laptop (<= 1366px) */
-@media (max-width: 1366px) {
+/* Mobile landscape: 768px to 880px (768px, 880px) */
+@media (min-width: 768px) and (max-width: 880.98px) {
   .site-container {
-    max-width: 1240px;
+    max-width: 100%;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
   }
   .hero-spacing {
-    padding-top: 7.25rem;
-    padding-bottom: 4.5rem;
+    padding-top: 5.75rem;
+    padding-bottom: 3.25rem;
+  }
+  .section-spacing {
+    padding-top: 3.25rem;
+    padding-bottom: 3.25rem;
   }
   .profile-avatar-ring {
-    width: 200px;
-    height: 200px;
+    width: 165px;
+    height: 165px;
+  }
+  .cta-card-pad {
+    padding: 2.25rem 1.5rem;
   }
   .hero-backdrop::before {
-    opacity: 0.15;
+    opacity: 0.11;
   }
 }
 
-/* 4. Tablet Landscape (<= 1200px) */
-@media (max-width: 1200px) {
+/* Tablet portrait: 881px to 1024px (1024px) */
+@media (min-width: 881px) and (max-width: 1024.98px) {
+  .site-container {
+    max-width: 960px;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  .hero-spacing {
+    padding-top: 6.25rem;
+    padding-bottom: 3.75rem;
+  }
+  .section-spacing {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+  .profile-avatar-ring {
+    width: 175px;
+    height: 175px;
+  }
+  .cta-card-pad {
+    padding: 2.5rem 1.75rem;
+  }
+  .hero-backdrop::before {
+    opacity: 0.12;
+  }
+}
+
+/* Tablet landscape: 1025px to 1200px (1200px) */
+@media (min-width: 1025px) and (max-width: 1200.98px) {
   .site-container {
     max-width: 1080px;
     padding-left: 1.25rem;
@@ -211,114 +253,59 @@
   }
 }
 
-/* 5. Tablet Portrait (<= 1024px) */
-@media (max-width: 1024px) {
+/* Laptop: 1201px to 1366px (1366px) */
+@media (min-width: 1201px) and (max-width: 1366.98px) {
   .site-container {
-    max-width: 960px;
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
+    max-width: 1240px;
   }
   .hero-spacing {
-    padding-top: 6.25rem;
-    padding-bottom: 3.75rem;
-  }
-  .section-spacing {
-    padding-top: 3.5rem;
-    padding-bottom: 3.5rem;
+    padding-top: 7.25rem;
+    padding-bottom: 4.5rem;
   }
   .profile-avatar-ring {
-    width: 175px;
-    height: 175px;
+    width: 200px;
+    height: 200px;
   }
   .hero-backdrop::before {
-    opacity: 0.12;
+    opacity: 0.15;
   }
 }
 
-/* Astra Tablet Breakpoint (<= 921px) */
-@media (max-width: 921px) {
+/* Desktop baseline: 1367px to 2399px (1440px, 1920px) — uses base rules above */
+
+/* Wide screen: 2400px and up (2400px, 2560px) */
+@media (min-width: 2400px) {
+  body {
+    font-size: 17px;
+  }
   .site-container {
-    max-width: 100%;
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
+    max-width: 1680px;
+    padding-left: 3rem;
+    padding-right: 3rem;
   }
   .hero-spacing {
+    padding-top: 10rem;
+    padding-bottom: 6.5rem;
+  }
+  .section-spacing {
     padding-top: 6rem;
-    padding-bottom: 3.5rem;
-  }
-  .cta-card-pad {
-    padding: 2.5rem 1.75rem;
-  }
-}
-
-/* 6. Mobile Landscape (<= 880px) */
-@media (max-width: 880px) {
-  .hero-spacing {
-    padding-top: 5.75rem;
-    padding-bottom: 3.25rem;
-  }
-  .section-spacing {
-    padding-top: 3.25rem;
-    padding-bottom: 3.25rem;
+    padding-bottom: 6rem;
   }
   .profile-avatar-ring {
-    width: 165px;
-    height: 165px;
+    width: 250px;
+    height: 250px;
   }
-  .hero-backdrop::before {
-    opacity: 0.11;
+  .hero-heading {
+    font-size: 4.5rem;
   }
-}
-
-/* 7. Mobile Portrait (<= 767px) */
-@media (max-width: 767px) {
-  .site-container {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-  .hero-spacing {
-    padding-top: 5.25rem;
-    padding-bottom: 2.75rem;
-  }
-  .section-spacing {
-    padding-top: 2.75rem;
-    padding-bottom: 2.75rem;
-  }
-  .profile-avatar-ring {
-    width: 155px;
-    height: 155px;
+  .hero-description {
+    font-size: 1.125rem;
   }
   .cta-card-pad {
-    padding: 2rem 1.25rem;
+    padding: 3.75rem 2.5rem;
   }
   .hero-backdrop::before {
-    opacity: 0.1;
-  }
-}
-
-/* Astra Mobile Breakpoint (<= 544px) */
-@media (max-width: 544px) {
-  .site-container {
-    padding-left: 0.9rem;
-    padding-right: 0.9rem;
-  }
-  .hero-spacing {
-    padding-top: 4.9rem;
-    padding-bottom: 2.5rem;
-  }
-  .section-spacing {
-    padding-top: 2.5rem;
-    padding-bottom: 2.5rem;
-  }
-  .profile-avatar-ring {
-    width: 140px;
-    height: 140px;
-  }
-  .cta-card-pad {
-    padding: 1.75rem 1rem;
-  }
-  .hero-backdrop::before {
-    opacity: 0.08;
+    opacity: 0.18;
   }
 }
 

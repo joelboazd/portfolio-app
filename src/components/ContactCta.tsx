@@ -16,7 +16,7 @@ export function ContactCta() {
             <h2 className="mt-2 mb-3 text-[clamp(1.7rem,3vw,2.3rem)] font-semibold leading-tight tracking-[-0.02em] text-text-primary">
               Looking to Hire a Web WordPress Developer?
             </h2>
-            <p className="mx-auto mb-6 max-w-155 text-text-secondary">
+            <p className="mx-auto mb-6 max-w-155 text-justify text-text-secondary sm:text-center">
               Available for full-time roles, remote positions, and freelance WordPress or frontend
               web projects. Message me directly on WhatsApp or email to get started.
             </p>
