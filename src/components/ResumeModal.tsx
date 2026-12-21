@@ -115,7 +115,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           <div className="mb-4">
             <h3 className="print-heading text-2xl font-bold text-accent">{profile.name}</h3>
             <p className="print-muted mt-1 text-sm text-text-secondary">
-              {profile.role} • {profile.locationShort}, India
+              {profile.roleDisplay} • {profile.locationShort}, India
               <br />
               {profile.email} | {profile.phones[0].display} | {profile.linkedinDisplay} |{' '}
               {profile.githubDisplay}

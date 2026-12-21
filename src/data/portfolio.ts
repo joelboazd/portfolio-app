@@ -69,6 +69,7 @@ export const profile = {
   brandSuffix: '.DEV',
   name: 'Joel Boaz D',
   role: 'Web WordPress Website Developer / SEO',
+  roleDisplay: 'Web WordPress Developer • SEO',
   locationShort: 'Kannur, Kerala',
   locationFull: 'Kannur, Kerala, India (Open to Relocation & Remote)',
   availability: 'Available for Web & WordPress Projects / Roles',

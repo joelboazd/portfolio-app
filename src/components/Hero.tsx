@@ -90,7 +90,7 @@ export function Hero({ onOpenResume, onCopyEmail, emailCopied }: HeroProps) {
                 {profile.name}
               </span>
               <br />
-              {profile.role}
+              {profile.roleDisplay}
             </h1>
 
             <p
@@ -177,7 +177,7 @@ export function Hero({ onOpenResume, onCopyEmail, emailCopied }: HeroProps) {
 
               <h2 className="mb-1 text-2xl font-bold text-text-primary">{profile.name}</h2>
               <p className="mb-5 text-sm font-semibold text-accent">
-                {profile.role} • {profile.locationShort}
+                {profile.roleDisplay} • {profile.locationShort}
               </p>
 
               <div className="flex flex-wrap justify-center gap-2">
