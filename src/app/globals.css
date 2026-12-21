@@ -111,6 +111,14 @@
      - Wide screen:       min-width: 2400px
    ===================================================================== */
 
+.text-justify {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
+}
+
 .site-container {
   width: 100%;
   max-width: 1320px;
@@ -260,6 +268,14 @@
   .hero-backdrop::before {
     opacity: 0.12;
   }
+  /* Use balanced 2-column grid (3×2) so justified card descriptions stay even with zero wide gaps */
+  [data-projects-grid] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .text-justify {
+    letter-spacing: -0.005em;
+    word-spacing: -0.015em;
+  }
 }
 
 /* Tablet landscape: 1025px to 1200px (1200px) */
@@ -283,6 +299,15 @@
   }
   .hero-backdrop::before {
     opacity: 0.13;
+  }
+  [data-project-card] > div:last-child {
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
+  }
+  .text-justify {
+    font-size: 0.85rem;
+    letter-spacing: -0.01em;
+    word-spacing: -0.015em;
   }
 }
 

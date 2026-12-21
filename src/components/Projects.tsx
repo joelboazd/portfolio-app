@@ -168,7 +168,11 @@ export function Projects() {
             Showing {filteredProjects.length} of {projects.length} projects
           </p>
 
-          <div ref={gridRef} className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div
+            ref={gridRef}
+            data-projects-grid
+            className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+          >
             {filteredProjects.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}
