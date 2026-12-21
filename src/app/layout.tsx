@@ -25,14 +25,64 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: 'Joel Boaz D | Web WordPress Developer',
+  metadataBase: new URL('https://joelboazd.github.io/portfolio-app/'),
+  title: 'Joel Boaz D | Web WordPress Website Developer & SEO',
   description:
-    'Portfolio of Joel Boaz D — Web WordPress Developer with 4 years of experience in WordPress development, basic & on-page SEO, frontend engineering, and cross-platform apps.',
+    'Portfolio of Joel Boaz D — Web WordPress Website Developer & SEO specialist in Kannur, Kerala with 4 years of experience in WordPress development, basic & on-page SEO, React, Next.js, and Flutter apps.',
+  keywords: [
+    'Web WordPress Website Developer',
+    'Web WordPress Website Developer / SEO',
+    'WordPress Website Developer SEO',
+    'Joel Boaz D',
+    'WordPress Developer Kannur',
+    'WordPress Developer Kerala',
+    'WordPress SEO Specialist',
+    'On-Page SEO Setup',
+    'Elementor Developer',
+    'React Next.js Developer',
+    'Flutter Developer India',
+    'Freelance WordPress Developer',
+  ],
+  authors: [{ name: 'Joel Boaz D', url: 'https://joelboazd.github.io/portfolio-app/' }],
+  creator: 'Joel Boaz D',
+  publisher: 'Joel Boaz D',
+  alternates: {
+    canonical: './',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-snippet': -1,
+      'max-image-preview': 'large',
+      'max-video-preview': -1,
+    },
+  },
   openGraph: {
-    title: 'Joel Boaz D | Web WordPress Developer',
+    title: 'Joel Boaz D | Web WordPress Website Developer & SEO',
     description:
-      '4 years of experience across WordPress development, basic & on-page SEO, frontend engineering, and cross-platform mobile apps.',
+      'Web WordPress Website Developer / SEO with 4 years of experience across WordPress development, basic & on-page SEO, React/Next.js frontend engineering, and Flutter apps.',
+    url: 'https://joelboazd.github.io/portfolio-app/',
+    siteName: 'Joel Boaz D — Web WordPress Website Developer & SEO',
+    locale: 'en_IN',
     type: 'website',
+    images: [
+      {
+        url: 'og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Joel Boaz D — Web WordPress Website Developer / SEO Portfolio',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Joel Boaz D | Web WordPress Website Developer & SEO',
+    description:
+      'Web WordPress Website Developer / SEO with 4 years of experience in WordPress, basic & on-page SEO, React, Next.js, and Flutter apps.',
+    images: ['og-image.png'],
   },
 };
 

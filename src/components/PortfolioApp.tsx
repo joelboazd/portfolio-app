@@ -6,6 +6,7 @@ import { About } from './About';
 import { BackToTop } from './BackToTop';
 import { ContactCta } from './ContactCta';
 import { ExperienceAndSkills } from './ExperienceAndSkills';
+import { Faq } from './Faq';
 import { Footer } from './Footer';
 import { Hero } from './Hero';
 import { Navbar } from './Navbar';
@@ -85,6 +86,7 @@ export function PortfolioApp() {
         <About />
         <Projects />
         <ExperienceAndSkills />
+        <Faq />
         <ContactCta />
       </main>
       <Footer />

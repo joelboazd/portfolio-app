@@ -1,0 +1,42 @@
+# Joel Boaz D — Web WordPress Website Developer / SEO
+
+> Official portfolio of Joel Boaz D, a Web WordPress Website Developer / SEO specialist based in Kannur, Kerala, India with 4 years of combined experience across WordPress development, basic & on-page SEO, frontend engineering (React JS, Next.js, Tailwind CSS), and cross-platform Flutter mobile apps, including international experience in Saudi Arabia.
+
+## Canonical Profile
+- Portfolio URL: https://joelboazd.github.io/portfolio-app/
+- Full Name: Joel Boaz D
+- Role: Web WordPress Website Developer / SEO
+- Location: Kannur, Kerala, India (Open to Relocation & Remote)
+- Availability: Available for full-time roles, remote positions, and freelance WordPress or frontend web projects
+- Email: joelboazd10@gmail.com
+- Phone / WhatsApp: +91-8921813615 | +91-9497144353
+- GitHub: https://github.com/joelboazd
+- LinkedIn: https://www.linkedin.com/in/joel-boaz-d
+- Languages: English, Malayalam, Tamil, Hindi
+
+## Selected Live Websites & Applications (Most Recent First)
+1. **Ziano** (https://ziano.in/) — Conversion-focused WordPress business website for a sales execution partner structured around sales assessment booking and direct WhatsApp lead capture.
+2. **MEC Kerala** (https://meckerala.com/) — Responsive WordPress website for an AC sales, installation, and commercial HVAC contractor in Kannur with VRF product catalogs and quote request forms.
+3. **Home Style Roofing Co.** (https://homestyleroofings.com/) — Product-catalog WordPress website for a Payyanur roofing and building materials supplier showcasing roof tiles, shingles, AAC blocks, and dealer inquiries.
+4. **Rayans Creative** (https://www.rayanscreative.com/) — Official digital marketing agency website featuring service breakdowns, campaign portfolios, client reviews, pricing packages, and WhatsApp lead flows.
+5. **Flymond International Group** (https://flymondgroup.com/) — Corporate WordPress website for a multi-sector business setup, HR, visa, and consultancy group in Dammam, Saudi Arabia.
+6. **Tutrlink & Flutter Enterprise Apps** (https://github.com/joelboazd) — Full-stack e-learning web platform (React JS, PHP, MySQL) plus encrypted cooperative communication (Intercom) and Marico field-visit Flutter mobile apps.
+
+## Work Experience
+- **Website & WordPress Developer** — Rayans Creative, Kannur, Kerala (Aug 2025 – Present)
+- **Website Developer** — Flymond International Group, Dammam, Saudi Arabia (Nov 2024 – Jul 2025)
+- **Claim Assistant** — Royal Motors Service Centre, Kerala (Sep 2022 – Nov 2024)
+- **Flutter Developer** — Voyo Technologies India Pvt Ltd., Kochi, Kerala (Nov 2020 – Aug 2022)
+
+## Technical Skills
+- **WordPress & Frontend:** WordPress, Elementor, Astra, Custom Themes & Plugins, HTML5, CSS3, Bootstrap 5, JavaScript (ES6+), jQuery, React JS, Next.js, Tailwind CSS
+- **Basic & On-Page SEO:** On-Page SEO Setup, Local SEO Basics, Yoast SEO / Rank Math, Meta Tags & Headings, Page Speed Optimization
+- **Backend, Databases & Mobile:** PHP, MySQL/SQL, MongoDB, REST APIs, Flutter (Dart), Git & GitHub, cPanel / Hosting / DNS
+
+## Education
+- B.E. in Computer Science and Engineering — Dhanalakshmi Srinivasan College of Engineering (2015 – 2019)
+- Diploma in Web Development and Design — ICS-India IT Education (2019 – 2020)
+
+## Certifications & Workshops
+- AI Tools & Claude Workshop — be10x (Issued Nov 16, 2026)
+- Certificate Course in Digital Marketing (140 Hours) — Reliance Foundation Skilling Academy via Skill India Digital (Certified Jul 05, 2026)
