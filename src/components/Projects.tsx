@@ -33,28 +33,28 @@ function ProjectCard({ project }: { project: ProjectItem }) {
       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       className="glass-card group flex h-full flex-col overflow-hidden rounded-2xl"
     >
-      <div className="flex items-center justify-between border-b border-white/[0.08] bg-gradient-to-br from-[#162033] to-[#0f172a] px-4 py-3.5">
+      <div className="flex items-center justify-between border-b border-border-brand bg-bg-primary px-4 py-3.5">
         <div className="flex gap-1.5" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-red-500" />
           <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
         </div>
-        <span className="rounded-md bg-white/[0.05] px-2.5 py-0.5 font-mono text-xs text-[#9aa7bd]">
+        <span className="rounded-md border border-border-brand bg-bg-secondary px-2.5 py-0.5 font-mono text-xs text-text-secondary">
           {project.domain}
         </span>
       </div>
 
       {project.isAppShowcase ? (
-        <div className="flex h-[185px] items-center justify-center border-b border-white/[0.08] bg-gradient-to-br from-[#0f172a] to-[#1e293b] px-4 text-center">
+        <div className="flex h-[185px] items-center justify-center border-b border-border-brand bg-bg-primary px-4 text-center">
           <div>
-            <Smartphone className="mx-auto mb-2 h-10 w-10 text-sky-400" aria-hidden="true" />
-            <span className="text-sm font-semibold text-[#9aa7bd]">
+            <Smartphone className="mx-auto mb-2 h-10 w-10 text-accent" aria-hidden="true" />
+            <span className="text-sm font-semibold text-text-secondary">
               {project.appShowcaseLabel}
             </span>
           </div>
         </div>
       ) : (
-        <div className="relative h-[185px] overflow-hidden border-b border-white/[0.08] bg-[#0d1320]">
+        <div className="relative h-[185px] overflow-hidden border-b border-border-brand bg-bg-primary">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={thumbnailSrc}
@@ -67,15 +67,15 @@ function ProjectCard({ project }: { project: ProjectItem }) {
       )}
 
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="mb-2 text-lg font-bold text-[#f3f6fc]">{project.title}</h3>
-        <p className="mb-4 flex-1 text-left text-sm text-[#9aa7bd] sm:text-justify">
+        <h3 className="mb-2 text-lg font-bold text-text-primary">{project.title}</h3>
+        <p className="mb-4 flex-1 text-left text-sm text-text-secondary sm:text-justify">
           {project.description}
         </p>
         <div className="mb-4 flex flex-wrap gap-1.5">
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-md border border-sky-400/25 bg-sky-400/12 px-2.5 py-1 text-xs font-medium text-sky-200"
+              className="rounded-md border border-accent/30 bg-accent/12 px-2.5 py-1 text-xs font-medium text-accent"
             >
               {tag}
             </span>
@@ -109,10 +109,10 @@ export function Projects() {
         <Reveal>
           <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <span className="text-xs font-bold tracking-[0.1em] text-sky-400 uppercase">
+              <span className="eyebrow-text inline-block text-accent">
                 Selected Work
               </span>
-              <h2 className="mt-1 text-[clamp(1.7rem,3vw,2.3rem)] font-bold leading-tight tracking-[-0.02em] text-[#f3f6fc]">
+              <h2 className="mt-1 text-[clamp(1.7rem,3vw,2.3rem)] font-semibold leading-tight tracking-[-0.02em] text-text-primary">
                 Live Websites &amp; Applications
               </h2>
             </div>
@@ -132,8 +132,8 @@ export function Projects() {
                     onClick={() => setActiveFilter(filter.key)}
                     className={`cursor-pointer rounded-lg border px-4 py-2 text-sm transition-all ${
                       isActive
-                        ? 'border-sky-400 bg-sky-400 font-semibold text-[#06101d]'
-                        : 'border-white/[0.08] bg-white/[0.04] font-medium text-[#9aa7bd] hover:border-sky-400 hover:bg-sky-400 hover:font-semibold hover:text-[#06101d]'
+                        ? 'border-accent bg-accent font-semibold text-bg-primary'
+                        : 'border-border-brand bg-bg-secondary font-medium text-text-secondary hover:border-accent hover:bg-accent hover:font-semibold hover:text-bg-primary'
                     }`}
                   >
                     {filter.label}
@@ -143,7 +143,7 @@ export function Projects() {
             </div>
           </div>
 
-          <p className="mb-4 text-sm text-[#9aa7bd]" aria-live="polite">
+          <p className="mb-4 text-sm text-text-secondary" aria-live="polite">
             Showing {filteredProjects.length} of {projects.length} projects
           </p>
 

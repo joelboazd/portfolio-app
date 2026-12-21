@@ -1,11 +1,26 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { Bricolage_Grotesque, Fraunces, Manrope } from 'next/font/google';
 import './globals.css';
 
-const inter = Inter({
+const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-inter',
+  weight: ['500', '600', '700'],
+  variable: '--font-bricolage',
+  display: 'swap',
+});
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-manrope',
+  display: 'swap',
+});
+
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  weight: ['500', '600'],
+  style: ['normal', 'italic'],
+  variable: '--font-fraunces',
   display: 'swap',
 });
 
@@ -22,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0b0f17',
+  themeColor: '#0C0F17',
 };
 
 export default function RootLayout({
@@ -31,11 +46,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="antialiased selection:bg-sky-400/30 selection:text-sky-100">
+    <html
+      lang="en"
+      className={`${bricolageGrotesque.variable} ${manrope.variable} ${fraunces.variable}`}
+    >
+      <body className="antialiased selection:bg-accent/30 selection:text-text-primary">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-0 focus:top-0 focus:z-[2000] focus:rounded-br-xl focus:bg-sky-400 focus:px-5 focus:py-2.5 focus:font-bold focus:text-slate-950"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-0 focus:top-0 focus:z-2000 focus:rounded-br-xl focus:bg-accent focus:px-5 focus:py-2.5 focus:font-bold focus:text-bg-primary"
         >
           Skip to main content
         </a>

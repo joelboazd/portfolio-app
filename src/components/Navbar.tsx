@@ -17,16 +17,16 @@ export function Navbar({ activeSection, onOpenResume }: NavbarProps) {
   return (
     <nav
       aria-label="Primary navigation"
-      className="no-print fixed inset-x-0 top-0 z-50 border-b border-white/[0.08] bg-[#0b0f17]/85 backdrop-blur-xl"
+      className="no-print fixed inset-x-0 top-0 z-50 border-b border-border-brand bg-bg-secondary/95 backdrop-blur-xl"
     >
       <div className="site-container flex items-center justify-between py-3">
         <a
           href="#home"
           onClick={closeMenu}
-          className="text-xl font-extrabold tracking-tight text-[#f3f6fc] no-underline"
+          className="font-heading text-xl font-bold tracking-tight text-text-primary no-underline"
         >
           {profile.brand}
-          <span className="text-sky-400">{profile.brandSuffix}</span>
+          <span className="text-accent">{profile.brandSuffix}</span>
         </a>
 
         <button
@@ -35,7 +35,7 @@ export function Navbar({ activeSection, onOpenResume }: NavbarProps) {
           aria-expanded={menuOpen}
           aria-controls="mobile-nav"
           aria-label="Toggle navigation"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-[#f3f6fc] transition hover:bg-white/[0.09] lg:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border-brand bg-bg-primary/60 text-text-primary transition hover:border-accent hover:text-accent lg:hidden"
         >
           {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
         </button>
@@ -48,7 +48,7 @@ export function Navbar({ activeSection, onOpenResume }: NavbarProps) {
                 key={link.href}
                 href={link.href}
                 className={`text-[0.95rem] font-medium transition-colors ${
-                  isActive ? 'text-sky-400' : 'text-[#9aa7bd] hover:text-sky-400'
+                  isActive ? 'text-accent' : 'text-text-secondary hover:text-accent'
                 }`}
               >
                 {link.label}
@@ -77,7 +77,7 @@ export function Navbar({ activeSection, onOpenResume }: NavbarProps) {
       {menuOpen && (
         <div
           id="mobile-nav"
-          className="border-t border-white/[0.08] bg-[#0b0f17]/95 px-4 py-4 backdrop-blur-xl lg:hidden"
+          className="border-t border-border-brand bg-bg-secondary px-4 py-4 lg:hidden"
         >
           <div className="flex flex-col gap-3">
             {navLinks.map((link) => {
@@ -88,7 +88,7 @@ export function Navbar({ activeSection, onOpenResume }: NavbarProps) {
                   href={link.href}
                   onClick={closeMenu}
                   className={`rounded-lg px-2 py-1.5 text-base font-medium transition-colors ${
-                    isActive ? 'text-sky-400' : 'text-[#9aa7bd] hover:text-sky-400'
+                    isActive ? 'text-accent' : 'text-text-secondary hover:text-accent'
                   }`}
                 >
                   {link.label}

@@ -36,7 +36,7 @@ export function Hero({ onOpenResume, onCopyEmail, emailCopied }: HeroProps) {
   return (
     <header
       id="home"
-      className="no-print hero-backdrop hero-spacing relative z-[1] overflow-hidden"
+      className="no-print hero-backdrop hero-spacing relative z-1 overflow-hidden"
     >
       <div className="site-container">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -49,16 +49,16 @@ export function Hero({ onOpenResume, onCopyEmail, emailCopied }: HeroProps) {
               {profile.availability}
             </div>
 
-            <h1 className="mb-4 text-[clamp(2.2rem,5vw,3.6rem)] font-extrabold leading-[1.15] tracking-[-0.03em] text-[#f3f6fc]">
+            <h1 className="hero-heading mb-4 text-text-primary">
               Hi, I’m{' '}
-              <span className="bg-gradient-to-br from-sky-400 to-indigo-400 bg-clip-text text-transparent">
+              <span className="text-accent">
                 {profile.name}
               </span>
               <br />
               {profile.role}
             </h1>
 
-            <p className="mb-6 max-w-[640px] text-left text-[1.05rem] text-[#9aa7bd] sm:text-justify">
+            <p className="hero-description mb-6 max-w-160 text-left text-text-secondary sm:text-justify">
               {profile.heroSummary}
             </p>
 
@@ -101,10 +101,10 @@ export function Hero({ onOpenResume, onCopyEmail, emailCopied }: HeroProps) {
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {stats.map((stat) => (
                 <div key={stat.label} className="glass-card rounded-2xl px-4 py-4 text-center">
-                  <div className="text-[1.65rem] font-extrabold leading-tight text-sky-400">
+                  <div className="font-heading text-[1.65rem] font-bold leading-tight text-accent">
                     {stat.value}
                   </div>
-                  <div className="mt-1 text-xs text-[#9aa7bd]">{stat.label}</div>
+                  <div className="mt-1 text-xs text-text-secondary">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -112,7 +112,7 @@ export function Hero({ onOpenResume, onCopyEmail, emailCopied }: HeroProps) {
 
           <div className="lg:col-span-5">
             <div className="glass-card rounded-2xl px-6 py-8 text-center">
-              <div className="profile-avatar-ring relative mx-auto mb-5 rounded-full bg-gradient-to-br from-sky-400 via-indigo-400 to-emerald-500 p-1 shadow-[0_0_36px_rgba(56,189,248,0.25)]">
+              <div className="profile-avatar-ring relative mx-auto mb-5 rounded-full bg-linear-to-br from-accent to-accent-hover p-1 shadow-[0_0_36px_rgba(57,188,251,0.28)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={avatarSrc}
@@ -120,18 +120,18 @@ export function Hero({ onOpenResume, onCopyEmail, emailCopied }: HeroProps) {
                   alt={`${profile.name} — ${profile.role}`}
                   width={210}
                   height={210}
-                  className="block h-full w-full rounded-full bg-[#121826] object-cover object-top"
+                  className="block h-full w-full rounded-full bg-bg-primary object-cover object-top"
                 />
                 <span
                   aria-hidden="true"
-                  className="absolute right-2 bottom-2 flex h-10 w-10 items-center justify-center rounded-full border-2 border-sky-400 bg-[#0b0f17] text-sm font-bold text-sky-400 shadow-lg"
+                  className="absolute right-2 bottom-2 flex h-10 w-10 items-center justify-center rounded-full border-2 border-accent bg-bg-primary text-sm font-bold text-accent shadow-lg"
                 >
                   &lt;/&gt;
                 </span>
               </div>
 
-              <h2 className="mb-1 text-2xl font-bold text-[#f3f6fc]">{profile.name}</h2>
-              <p className="mb-5 text-sm font-semibold text-sky-400">
+              <h2 className="mb-1 text-2xl font-bold text-text-primary">{profile.name}</h2>
+              <p className="mb-5 text-sm font-semibold text-accent">
                 {profile.role} • {profile.locationShort}
               </p>
 

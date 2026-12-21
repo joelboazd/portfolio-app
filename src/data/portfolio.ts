@@ -70,7 +70,7 @@ export const profile = {
   resumeSummary:
     'Web WordPress Developer with 4 years of combined experience across WordPress website development, basic & on-page SEO, frontend engineering, and cross-platform mobile apps, including international experience in Saudi Arabia.',
   avatarUrl: 'https://github.com/joelboazd.png',
-  avatarFallbackUrl: 'https://placehold.co/400x400/121826/38bdf8?text=Joel+Boaz+D',
+  avatarFallbackUrl: 'https://placehold.co/400x400/171E2B/39BCFB?text=Joel+Boaz+D',
   email: 'joelboazd10@gmail.com',
   emailHiringHref:
     'mailto:joelboazd10@gmail.com?subject=Hiring%20Inquiry%20%E2%80%94%20Web%20WordPress%20Developer',

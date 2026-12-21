@@ -9,14 +9,14 @@ export function ContactCta() {
     <section id="contact" className="no-print section-spacing">
       <div className="site-container">
         <Reveal>
-          <div className="cta-card-pad rounded-[20px] border border-sky-400/30 bg-gradient-to-br from-sky-400/14 to-indigo-500/14 text-center">
-            <span className="text-xs font-bold tracking-[0.1em] text-sky-400 uppercase">
+          <div className="cta-card-pad rounded-[20px] border border-border-brand bg-bg-secondary text-center shadow-[0_0_48px_rgba(57,188,251,0.08)]">
+            <span className="eyebrow-text inline-block text-accent">
               Hire Me
             </span>
-            <h2 className="mt-2 mb-3 text-[clamp(1.7rem,3vw,2.3rem)] font-bold leading-tight tracking-[-0.02em] text-[#f3f6fc]">
+            <h2 className="mt-2 mb-3 text-[clamp(1.7rem,3vw,2.3rem)] font-semibold leading-tight tracking-[-0.02em] text-text-primary">
               Looking to Hire a Web WordPress Developer?
             </h2>
-            <p className="mx-auto mb-6 max-w-[620px] text-[#9aa7bd]">
+            <p className="mx-auto mb-6 max-w-155 text-text-secondary">
               Available for full-time roles, remote positions, and freelance WordPress or frontend
               web projects. Message me directly on WhatsApp or email to get started.
             </p>

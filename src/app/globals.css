@@ -1,26 +1,29 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg-primary: #0b0f17;
-  --color-bg-secondary: #121826;
-  --color-text-primary: #f3f6fc;
-  --color-text-secondary: #9aa7bd;
-  --color-accent: #38bdf8;
-  --color-accent-hover: #0ea5e9;
+  --color-bg-primary: #0C0F17;
+  --color-bg-secondary: #171E2B;
+  --color-text-primary: #F5F7FA;
+  --color-text-secondary: #A8B2C1;
+  --color-accent: #39BCFB;
+  --color-accent-hover: #1FA8EA;
+  --color-border-brand: #2A3444;
   --color-success: #22c55e;
-  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: var(--font-manrope), "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  --font-eyebrow: var(--font-fraunces), "Fraunces", Georgia, serif;
 }
 
 :root {
-  --bg-primary: #0b0f17;
-  --bg-secondary: #121826;
-  --bg-card: rgba(22, 30, 46, 0.72);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --text-primary: #f3f6fc;
-  --text-secondary: #9aa7bd;
-  --accent: #38bdf8;
-  --accent-hover: #0ea5e9;
-  --accent-glow: rgba(56, 189, 248, 0.18);
+  --bg-primary: #0C0F17;
+  --bg-secondary: #171E2B;
+  --bg-card: #171E2B;
+  --border-subtle: #2A3444;
+  --text-primary: #F5F7FA;
+  --text-secondary: #A8B2C1;
+  --accent: #39BCFB;
+  --accent-hover: #1FA8EA;
+  --accent-glow: rgba(57, 188, 251, 0.24);
   --success: #22c55e;
 }
 
@@ -32,15 +35,53 @@
   }
 
   body {
-    font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: var(--font-manrope), "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
     background-color: var(--bg-primary);
-    background-image:
-      radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.09), transparent 35%),
-      radial-gradient(circle at 85% 25%, rgba(99, 102, 241, 0.08), transparent 40%);
+    background-image: radial-gradient(
+      circle at 18% 12%,
+      rgba(57, 188, 251, 0.08),
+      transparent 38%
+    );
     color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 400;
     line-height: 1.65;
     overflow-x: clip;
   }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+    font-weight: 700;
+  }
+}
+
+.eyebrow-text {
+  font-family: var(--font-fraunces), "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(0.8125rem, 0.9vw, 0.9375rem);
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+.hero-heading {
+  font-family: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.25rem, 4.5vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.hero-description {
+  font-family: var(--font-manrope), "Manrope", sans-serif;
+  font-weight: 400;
+  font-size: clamp(0.9375rem, 1.1vw, 1.0625rem);
+  line-height: 1.7;
 }
 
 .hero-backdrop::before {
@@ -48,7 +89,7 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(180deg, rgba(11, 15, 23, 0.72) 0%, rgba(11, 15, 23, 0.92) 100%),
+    linear-gradient(180deg, rgba(12, 15, 23, 0.78) 0%, rgba(12, 15, 23, 0.96) 100%),
     url("https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1920&q=80");
   background-size: cover;
   background-position: center;
@@ -284,15 +325,13 @@
 .glass-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .glass-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(56, 189, 248, 0.35);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+  border-color: rgba(57, 188, 251, 0.55);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
 }
 
 .dot-pulse {
@@ -310,19 +349,20 @@
 
 .btn-accent {
   background: var(--accent);
-  color: #06101d;
+  color: #0C0F17;
   transition: all 0.25s ease;
 }
 
 .btn-accent:hover,
 .btn-accent:focus-visible {
   background: var(--accent-hover);
+  color: #0C0F17;
   transform: translateY(-2px);
   box-shadow: 0 10px 24px var(--accent-glow);
 }
 
 .btn-glass {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(12, 15, 23, 0.45);
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
   transition: all 0.25s ease;
@@ -330,21 +370,21 @@
 
 .btn-glass:hover,
 .btn-glass:focus-visible {
-  background: rgba(255, 255, 255, 0.09);
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(57, 188, 251, 0.12);
+  color: var(--text-primary);
+  border-color: rgba(57, 188, 251, 0.55);
 }
 
 .btn-whatsapp {
   background: #22c55e;
-  color: #051b0d;
+  color: #0C0F17;
   transition: all 0.25s ease;
 }
 
 .btn-whatsapp:hover,
 .btn-whatsapp:focus-visible {
   background: #16a34a;
-  color: #fff;
+  color: #F5F7FA;
   transform: translateY(-2px);
 }
 
