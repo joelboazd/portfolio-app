@@ -55,7 +55,7 @@ export function Toast({ visible, message, onClose }: ToastProps) {
           type="button"
           onClick={onClose}
           aria-label="Dismiss notification"
-          className="ml-1 cursor-pointer text-text-secondary transition hover:text-white"
+          className="ml-1 cursor-pointer text-text-secondary transition hover:text-text-primary"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>

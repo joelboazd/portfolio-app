@@ -153,8 +153,8 @@ export function Projects() {
                     onClick={() => setActiveFilter(filter.key)}
                     className={`cursor-pointer rounded-lg border px-4 py-2 text-sm transition-all ${
                       isActive
-                        ? 'border-accent bg-accent font-semibold text-bg-primary'
-                        : 'border-border-brand bg-bg-secondary font-medium text-text-secondary hover:border-accent hover:bg-accent hover:font-semibold hover:text-bg-primary'
+                        ? 'border-accent bg-accent font-semibold text-accent-contrast'
+                        : 'border-border-brand bg-bg-secondary font-medium text-text-secondary hover:border-accent hover:bg-accent hover:font-semibold hover:text-accent-contrast'
                     }`}
                   >
                     {filter.label}

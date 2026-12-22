@@ -75,7 +75,7 @@ export function Hero({ onOpenResume, onCopyEmail, emailCopied }: HeroProps) {
           <div className="lg:col-span-7">
             <div
               data-hero="badge"
-              className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/12 px-4 py-1.5 text-sm font-medium text-emerald-300"
+              className="status-pill mb-4 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium"
             >
               <span
                 className="dot-pulse h-2 w-2 rounded-full bg-emerald-500"

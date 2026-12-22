@@ -90,6 +90,8 @@ export const viewport: Viewport = {
   themeColor: '#0C0F17',
 };
 
+const themeInitScript = `(function(){try{var k='portfolio-palette';var t=localStorage.getItem(k);var ok=['blue','emerald','violet','amber','light'];if(t&&ok.indexOf(t)!==-1){document.documentElement.setAttribute('data-theme',t);}var colors={blue:'#0C0F17',emerald:'#08110E',violet:'#0D0B16',amber:'#110E0A',light:'#F8FAFC'};var m=document.querySelector('meta[name="theme-color"]');if(m&&colors[t]){m.setAttribute('content',colors[t]);}}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -98,8 +100,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${bricolageGrotesque.variable} ${spaceGrotesk.variable} ${fraunces.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="antialiased selection:bg-accent/30 selection:text-text-primary">
         <a
           href="#main-content"

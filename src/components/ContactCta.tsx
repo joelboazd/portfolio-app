@@ -273,7 +273,7 @@ export function ContactCta() {
                   {status === 'success' && (
                     <div
                       role="status"
-                      className="flex items-start gap-2.5 rounded-[10px] border border-emerald-500/35 bg-emerald-500/12 px-3.5 py-2.5 text-sm text-emerald-300"
+                      className="status-pill flex items-start gap-2.5 rounded-[10px] px-3.5 py-2.5 text-sm"
                     >
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{feedback}</span>
@@ -283,7 +283,7 @@ export function ContactCta() {
                   {status === 'error' && (
                     <div
                       role="alert"
-                      className="flex items-start gap-2.5 rounded-[10px] border border-red-500/35 bg-red-500/12 px-3.5 py-2.5 text-sm text-red-300"
+                      className="flex items-start gap-2.5 rounded-[10px] border border-red-500/35 bg-red-500/12 px-3.5 py-2.5 text-sm text-(--error-text)"
                     >
                       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{feedback}</span>

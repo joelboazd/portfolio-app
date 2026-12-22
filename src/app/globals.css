@@ -1,19 +1,5 @@
 @import "tailwindcss";
 
-@theme inline {
-  --color-bg-primary: #0C0F17;
-  --color-bg-secondary: #171E2B;
-  --color-text-primary: #F5F7FA;
-  --color-text-secondary: #A8B2C1;
-  --color-accent: #39BCFB;
-  --color-accent-hover: #1FA8EA;
-  --color-border-brand: #2A3444;
-  --color-success: #22c55e;
-  --font-sans: var(--font-space-grotesk), "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-heading: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
-  --font-eyebrow: var(--font-fraunces), "Fraunces", Georgia, serif;
-}
-
 :root {
   --bg-primary: #0C0F17;
   --bg-secondary: #171E2B;
@@ -23,8 +9,112 @@
   --text-secondary: #A8B2C1;
   --accent: #39BCFB;
   --accent-hover: #1FA8EA;
+  --accent-contrast: #0C0F17;
   --accent-glow: rgba(57, 188, 251, 0.24);
+  --body-glow: rgba(57, 188, 251, 0.08);
+  --hero-overlay-start: rgba(12, 15, 23, 0.78);
+  --hero-overlay-end: rgba(12, 15, 23, 0.96);
+  --card-shadow: rgba(0, 0, 0, 0.42);
   --success: #22c55e;
+  --status-bg: rgba(16, 185, 129, 0.12);
+  --status-border: rgba(16, 185, 129, 0.32);
+  --status-text: #6ee7b7;
+  --error-text: #fca5a5;
+  --glass-panel-bg: color-mix(in srgb, var(--bg-secondary) 78%, transparent);
+  --glass-panel-border: color-mix(in srgb, var(--accent) 32%, var(--border-subtle));
+  --glass-item-bg: rgba(255, 255, 255, 0.04);
+  --glass-item-border: rgba(255, 255, 255, 0.12);
+}
+
+:root[data-theme="emerald"] {
+  --bg-primary: #08110E;
+  --bg-secondary: #11201B;
+  --bg-card: #11201B;
+  --border-subtle: #1F3830;
+  --text-primary: #F2FAF8;
+  --text-secondary: #99B5AE;
+  --accent: #2DD4BF;
+  --accent-hover: #14B8A6;
+  --accent-contrast: #08110E;
+  --accent-glow: rgba(45, 212, 191, 0.24);
+  --body-glow: rgba(45, 212, 191, 0.08);
+  --hero-overlay-start: rgba(8, 17, 14, 0.78);
+  --hero-overlay-end: rgba(8, 17, 14, 0.96);
+  --card-shadow: rgba(0, 0, 0, 0.45);
+}
+
+:root[data-theme="violet"] {
+  --bg-primary: #0D0B16;
+  --bg-secondary: #191529;
+  --bg-card: #191529;
+  --border-subtle: #2E2747;
+  --text-primary: #F6F4FF;
+  --text-secondary: #AEA6C7;
+  --accent: #A78BFA;
+  --accent-hover: #8B5CF6;
+  --accent-contrast: #0D0B16;
+  --accent-glow: rgba(167, 139, 250, 0.26);
+  --body-glow: rgba(167, 139, 250, 0.09);
+  --hero-overlay-start: rgba(13, 11, 22, 0.78);
+  --hero-overlay-end: rgba(13, 11, 22, 0.96);
+  --card-shadow: rgba(0, 0, 0, 0.46);
+}
+
+:root[data-theme="amber"] {
+  --bg-primary: #110E0A;
+  --bg-secondary: #1D1811;
+  --bg-card: #1D1811;
+  --border-subtle: #352C20;
+  --text-primary: #FAF6F0;
+  --text-secondary: #BEB3A2;
+  --accent: #F59E0B;
+  --accent-hover: #D97706;
+  --accent-contrast: #110E0A;
+  --accent-glow: rgba(245, 158, 11, 0.24);
+  --body-glow: rgba(245, 158, 11, 0.08);
+  --hero-overlay-start: rgba(17, 14, 10, 0.78);
+  --hero-overlay-end: rgba(17, 14, 10, 0.96);
+  --card-shadow: rgba(0, 0, 0, 0.46);
+}
+
+:root[data-theme="light"] {
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --border-subtle: #CBD5E1;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --accent: #0284C7;
+  --accent-hover: #0369A1;
+  --accent-contrast: #FFFFFF;
+  --accent-glow: rgba(2, 132, 199, 0.22);
+  --body-glow: rgba(2, 132, 199, 0.06);
+  --hero-overlay-start: rgba(248, 250, 252, 0.86);
+  --hero-overlay-end: rgba(248, 250, 252, 0.97);
+  --card-shadow: rgba(15, 23, 42, 0.08);
+  --status-bg: rgba(16, 185, 129, 0.12);
+  --status-border: rgba(5, 150, 105, 0.35);
+  --status-text: #047857;
+  --error-text: #b91c1c;
+  --glass-panel-bg: rgba(255, 255, 255, 0.82);
+  --glass-panel-border: color-mix(in srgb, var(--accent) 28%, var(--border-subtle));
+  --glass-item-bg: rgba(15, 23, 42, 0.03);
+  --glass-item-border: rgba(15, 23, 42, 0.12);
+}
+
+@theme inline {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-border-brand: var(--border-subtle);
+  --color-success: var(--success);
+  --font-sans: var(--font-space-grotesk), "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  --font-eyebrow: var(--font-fraunces), "Fraunces", Georgia, serif;
 }
 
 @layer base {
@@ -39,7 +129,7 @@
     background-color: var(--bg-primary);
     background-image: radial-gradient(
       circle at 18% 12%,
-      rgba(57, 188, 251, 0.08),
+      var(--body-glow),
       transparent 38%
     );
     color: var(--text-primary);
@@ -47,6 +137,7 @@
     font-weight: 400;
     line-height: 1.65;
     overflow-x: clip;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   h1,
@@ -84,12 +175,18 @@
   line-height: 1.7;
 }
 
+.status-pill {
+  background-color: var(--status-bg);
+  border: 1px solid var(--status-border);
+  color: var(--status-text);
+}
+
 .hero-backdrop::before {
   content: "";
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(180deg, rgba(12, 15, 23, 0.78) 0%, rgba(12, 15, 23, 0.96) 100%),
+    linear-gradient(180deg, var(--hero-overlay-start) 0%, var(--hero-overlay-end) 100%),
     url("https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1920&q=80");
   background-size: cover;
   background-position: center;
@@ -102,11 +199,11 @@
 
 /* =====================================================================
    Non-Overlapping Responsive Breakpoints (2560px down to 320px)
-     - Mobile portrait:   max-width: 767px
-     - Mobile landscape:  768px to 880px
-     - Tablet portrait:   881px to 1024px
-     - Tablet landscape:  1025px to 1200px
-     - Laptop:            1201px to 1366px
+     - Mobile portrait:   max-width: 767.98px
+     - Mobile landscape:  768px to 880.98px
+     - Tablet portrait:   881px to 1024.98px
+     - Tablet landscape:  1025px to 1200.98px
+     - Laptop:            1201px to 1366.98px
      - Desktop baseline:  1367px to 2399px
      - Wide screen:       min-width: 2400px
    ===================================================================== */
@@ -370,13 +467,13 @@
 .glass-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
 .glass-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(57, 188, 251, 0.55);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.42);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 14px 30px var(--card-shadow);
 }
 
 .dot-pulse {
@@ -394,20 +491,20 @@
 
 .btn-accent {
   background: var(--accent);
-  color: #0C0F17;
+  color: var(--accent-contrast);
   transition: all 0.25s ease;
 }
 
 .btn-accent:hover,
 .btn-accent:focus-visible {
   background: var(--accent-hover);
-  color: #0C0F17;
+  color: var(--accent-contrast);
   transform: translateY(-2px);
   box-shadow: 0 10px 24px var(--accent-glow);
 }
 
 .btn-glass {
-  background: rgba(12, 15, 23, 0.45);
+  background: color-mix(in srgb, var(--bg-primary) 55%, transparent);
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
   transition: all 0.25s ease;
@@ -415,9 +512,9 @@
 
 .btn-glass:hover,
 .btn-glass:focus-visible {
-  background: rgba(57, 188, 251, 0.12);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
   color: var(--text-primary);
-  border-color: rgba(57, 188, 251, 0.55);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
 .btn-whatsapp {
@@ -433,6 +530,54 @@
   transform: translateY(-2px);
 }
 
+/* Mobile Glassmorphism Navigation Menu */
+.glass-menu-panel {
+  background: var(--glass-panel-bg);
+  border: 1px solid var(--glass-panel-border);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="light"] .glass-menu-panel {
+  box-shadow:
+    0 24px 55px rgba(15, 23, 42, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.glass-menu-item {
+  background: var(--glass-item-bg);
+  border: 1px solid var(--glass-item-border);
+  color: var(--text-primary);
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.glass-menu-item:hover,
+.glass-menu-item:focus-visible {
+  background: color-mix(in srgb, var(--accent) 12%, var(--glass-item-bg));
+  border-color: color-mix(in srgb, var(--accent) 52%, transparent);
+  color: var(--accent);
+}
+
+.glass-menu-item-active {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  color: var(--accent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.hamburger-line {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: currentColor;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, top 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -440,7 +585,10 @@
   .dot-pulse {
     animation: none;
   }
+  body,
   .glass-card,
+  .glass-menu-item,
+  .hamburger-line,
   .btn-accent,
   .btn-glass,
   .btn-whatsapp {
